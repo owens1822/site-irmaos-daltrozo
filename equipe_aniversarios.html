@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe · Aniversários e Anos de Empresa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#1a1a2e;min-height:100vh;}
+
+.hero{
+  background:linear-gradient(135deg,#1F4E78 0%,#0d3b66 50%,#1a5276 100%);
+  color:#fff;padding:48px 32px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-60%;right:-20%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);border-radius:50%;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-40%;left:-10%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 70%);border-radius:50%;
+}
+.hero h1{font-size:32px;font-weight:800;margin-bottom:8px;position:relative;z-index:1;}
+.hero p{font-size:15px;opacity:.85;position:relative;z-index:1;}
+.hero .stats{display:flex;justify-content:center;gap:40px;margin-top:28px;position:relative;z-index:1;}
+.hero .stat{text-align:center;}
+.hero .stat .num{font-size:36px;font-weight:800;line-height:1;}
+.hero .stat .lbl{font-size:12px;opacity:.7;margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+
+.container{max-width:1200px;margin:0 auto;padding:32px 24px 60px;}
+
+.section{margin-bottom:40px;}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.section-header .icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.section-header h2{font-size:20px;font-weight:700;}
+.section-header p{font-size:13px;color:#666;margin-top:2px;}
+
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.tab{padding:8px 18px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+.tab.active{background:#1F4E78;color:#fff;border-color:#1F4E78;}
+.tab:hover:not(.active){border-color:#1F4E78;color:#1F4E78;}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;}
+
+.card{
+  background:#fff;border-radius:16px;padding:20px 22px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);transition:.2s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.card .name{font-size:15px;font-weight:700;line-height:1.3;}
+.card .badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:10px;}
+.card .info{display:flex;flex-direction:column;gap:6px;}
+.card .row{display:flex;align-items:center;gap:8px;font-size:13px;color:#555;}
+.card .row .icon-sm{width:18px;text-align:center;font-size:13px;flex-shrink:0;}
+.card .row strong{color:#1a1a2e;}
+
+.card.urgente{border-left:4px solid #e74c3c;}
+.card.atencao{border-left:4px solid #f39c12;}
+.card.proximo{border-left:4px solid #f1c40f;}
+.card.normal{border-left:4px solid #27ae60;}
+.card.distante{border-left:4px solid #95a5a6;}
+
+.badge.urgente{background:#fde8e8;color:#c0392b;}
+.badge.atencao{background:#fef3e2;color:#d68910;}
+.badge.proximo{background:#fef9e7;color:#9a7d0a;}
+.badge.normal{background:#eafaf1;color:#1e8449;}
+.badge.distante{background:#f0f3f4;color:#7f8c8d;}
+
+.card .progress-track{height:4px;background:#f0f0f0;border-radius:99px;margin-top:14px;overflow:hidden;}
+.card .progress-fill{height:100%;border-radius:99px;transition:width .3s;}
+.card.urgente .progress-fill{background:linear-gradient(90deg,#e74c3c,#c0392b);}
+.card.atencao .progress-fill{background:linear-gradient(90deg,#f39c12,#e67e22);}
+.card.proximo .progress-fill{background:linear-gradient(90deg,#f1c40f,#f39c12);}
+.card.normal .progress-fill{background:linear-gradient(90deg,#27ae60,#2ecc71);}
+.card.distante .progress-fill{background:linear-gradient(90deg,#95a5a6,#bdc3c7);}
+
+.card .footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#999;}
+
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#e0e0e0;}
+.timeline .item{position:relative;margin-bottom:16px;padding:14px 18px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.timeline .item::before{content:'';position:absolute;left:-24px;top:18px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #1F4E78;}
+.timeline .item .date{font-size:12px;color:#999;font-weight:600;}
+.timeline .item .name{font-size:14px;font-weight:700;margin-top:2px;}
+.timeline .item .detail{font-size:12px;color:#666;margin-top:2px;}
+
+.search-box{
+  display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddd;
+  border-radius:12px;padding:10px 16px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.search-box input{border:none;outline:none;font-size:14px;font-family:inherit;width:100%;color:#333;}
+.search-box .icon{color:#999;font-size:16px;}
+
+.month-nav{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.month-btn{padding:6px 14px;border-radius:8px;background:#fff;border:1px solid #e0e0e0;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;color:#555;}
+.month-btn.active{background:#1F4E78;color:#fff;border-color:#1F4E78;}
+.month-btn:hover:not(.active){border-color:#1F4E78;color:#1F4E78;}
+
+.empty{text-align:center;padding:40px;color:#999;font-size:14px;}
+
+@media(max-width:768px){
+  .hero h1{font-size:24px;}
+  .hero .stats{gap:24px;}
+  .hero .stat .num{font-size:28px;}
+  .cards{grid-template-columns:1fr;}
+  .container{padding:20px 16px 40px;}
+}
+
+.confetti{position:fixed;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Nossa Equipe</h1>
+  <p>Aniversários e tempo de casa · Atualizado automaticamente</p>
+  <div class="stats">
+    <div class="stat"><div class="num" id="totalColab">--</div><div class="lbl">Colaboradores</div></div>
+    <div class="stat"><div class="num" id="anivMes">--</div><div class="lbl">Aniversariantes do Mês</div></div>
+    <div class="stat"><div class="num" id="mediaAnos">--</div><div class="lbl">Média Anos de Empresa</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="search-box">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar colaborador..." oninput="render()">
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="icon" style="background:#fde8e8;">🎂</div>
+      <div>
+        <h2>Próximos Aniversários</h2>
+        <p>Quem está chegando perto do aniversário</p>
+      </div>
+    </div>
+    <div class="tabs" id="anivTabs"></div>
+    <div class="cards" id="anivCards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="icon" style="background:#e8f4fd;">📅</div>
+      <div>
+        <h2>Aniversariantes por Mês</h2>
+        <p>Todos os aniversariantes organizados por mês</p>
+      </div>
+    </div>
+    <div class="month-nav" id="monthNav"></div>
+    <div class="cards" id="mesCards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="icon" style="background:#eafaf1;">🏆</div>
+      <div>
+        <h2>Anos de Empresa</h2>
+        <p>Quem mais tempo está conosco</p>
+      </div>
+    </div>
+    <div class="cards" id="anosCards"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="icon" style="background:#fef3e2;">📆</div>
+      <div>
+        <h2>Próximos Admitidos</h2>
+        <p>Aniversário de admissão chegando</p>
+      </div>
+    </div>
+    <div class="cards" id="admissaoCards"></div>
+  </div>
+
+</div>
+
+<script>
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MESES_CURT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+const colaboradores = [
+  {nome:"AIRTON ROBERTO DA CRUZ CARVALHO",admissao:"01/02/2012",nascimento:"13/03/1959",locacao:"PONTEIO"},
+  {nome:"ALEX SANDRO TRELHA",admissao:"19/03/2014",nascimento:"04/04/1974",locacao:"ARMAZEM"},
+  {nome:"ALEX SANDRO TOLEDO DE SOUZA",admissao:"02/03/2026",nascimento:"06/02/1989",locacao:"ARMAZEM"},
+  {nome:"ALISON CHARLES CAMARGO STRADIOTI",admissao:"09/10/2023",nascimento:"14/05/2001",locacao:"CADEADO"},
+  {nome:"ANTONIO ASSIS PEREIRA",admissao:"16/11/2018",nascimento:"11/09/1960",locacao:"OBRA"},
+  {nome:"ANDERSON MEZETTI DE MOURA DO CARMO",admissao:"12/03/1987",nascimento:"12/03/1987",locacao:"CADEADO"},
+  {nome:"ATAIDES SCARTÃO MARINHO",admissao:"30/10/2017",nascimento:"06/01/1987",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"CARLOS EDUARDO DA ROCHA RECH",admissao:"01/04/2024",nascimento:"04/05/1996",locacao:"ARMAZEM"},
+  {nome:"CARLOS HENRIQUE MESSIAS",admissao:"17/09/2012",nascimento:"27/09/1971",locacao:"CADEADO"},
+  {nome:"CARIANE DE FATIMA PIMENTEL TEIXEIRA",admissao:"25/08/2025",nascimento:"28/12/1989",locacao:"CADEADO"},
+  {nome:"CLAUDIO MARTIN SHROEDER",admissao:"02/01/2019",nascimento:"28/12/1964",locacao:"OBRA"},
+  {nome:"CLAUDIOMIRO ROSA DE OLIVEIRA",admissao:"01/11/1997",nascimento:"10/07/1970",locacao:"PONTEIO"},
+  {nome:"CRISTINA DE FÁTIMA CEZAR DA COSTA",admissao:"08/09/2025",nascimento:"06/03/1977",locacao:"CADEADO"},
+  {nome:"DAIANE CARPES TRINDADE DOS SANTOS",admissao:"10/04/2024",nascimento:"29/03/1984",locacao:"PONTEIO"},
+  {nome:"DANIEL JANTSCH TISOTT",admissao:"15/07/2021",nascimento:"07/03/1986",locacao:"CADEADO"},
+  {nome:"DELOMAR DA SILVA",admissao:"31/08/2018",nascimento:"04/06/1976",locacao:"OBRA"},
+  {nome:"DENISE OLIVEIRA BITTENCOURT",admissao:"12/11/2014",nascimento:"01/01/1966",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"ELIZANDRO DE SOUZA BONIATTI",admissao:"09/03/2026",nascimento:"03/02/1993",locacao:"CADEADO"},
+  {nome:"ELGIO ANTONIO BARASUOL MASSUQUINI",admissao:"01/12/1988",nascimento:"20/10/1962",locacao:"ARMAZEM"},
+  {nome:"FABIA DA SILVA",admissao:"20/10/2023",nascimento:"06/07/1982",locacao:"PONTEIO"},
+  {nome:"FABIO MELLO DA SILVA",admissao:"16/01/2023",nascimento:"28/07/1987",locacao:"PONTEIO"},
+  {nome:"FLAVIO MOREIRA",admissao:"01/01/2001",nascimento:"25/02/1964",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"FRANCISCO ASSIS DA SILVA GOULART",admissao:"01/05/1993",nascimento:"01/10/1947",locacao:"PONTEIO"},
+  {nome:"FRANCISCO MARINHO SARTURI",admissao:"08/09/2025",nascimento:"29/07/1983",locacao:"ARMAZEM"},
+  {nome:"GABRIEL GOMES",admissao:"02/12/2024",nascimento:"05/09/1995",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"GILBERTO DA ROSA",admissao:"15/10/2022",nascimento:"08/01/1964",locacao:"PONTEIO"},
+  {nome:"GILMAR ANTONIO SALLES",admissao:"01/10/2015",nascimento:"05/03/1971",locacao:"SANTA ROSA"},
+  {nome:"GLAUBER LUIZ PINTO DE JESUS",admissao:"06/09/2019",nascimento:"02/05/1975",locacao:"ARMAZEM"},
+  {nome:"JAELSON DA SILVA MELO",admissao:"20/05/2020",nascimento:"22/09/1977",locacao:"OBRA"},
+  {nome:"JAIR MOREIRA KRIZOZUN",admissao:"01/08/2006",nascimento:"12/10/1963",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"JOAO ALEXANDRE WIEBELING",admissao:"16/03/2026",nascimento:"10/05/1977",locacao:"ARMAZEM"},
+  {nome:"JOAO CARLOS DA SILVA",admissao:"01/05/2007",nascimento:"27/07/1957",locacao:"PONTEIO"},
+  {nome:"JOÃO CARLOS MARINHO",admissao:"15/10/2001",nascimento:"23/11/1967",locacao:"ARMAZEM"},
+  {nome:"JOÃO LUIZ DE OLIVEIRA MENDES",admissao:"01/08/2023",nascimento:"10/12/1959",locacao:"PONTEIO"},
+  {nome:"JOAO VINICIUS MARTINS",admissao:"14/01/2026",nascimento:"18/03/1986",locacao:"PONTEIO"},
+  {nome:"JONATHAN LUCIDIO TEIXEIRA",admissao:"31/08/2018",nascimento:"19/10/1991",locacao:"OBRA"},
+  {nome:"JORGE DIAS BITENCOURT",admissao:"02/01/2007",nascimento:"26/12/1965",locacao:"PONTEIO"},
+  {nome:"JOSE DE DEUS FONSECA",admissao:"01/04/2002",nascimento:"01/05/1964",locacao:"ARMAZEM"},
+  {nome:"JULIANA OLIVEIRA BERTOLETTI",admissao:"15/04/2020",nascimento:"07/07/1989",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"JOSE AUGUSTO NOGUEIRA VIOLA",admissao:"25/08/2025",nascimento:"17/07/1984",locacao:"CADEADO"},
+  {nome:"LUCIANA DIAS MESSIAS",admissao:"02/05/2014",nascimento:"04/12/1977",locacao:"CADEADO"},
+  {nome:"JOSE MANOEL TEIXEIRA AGUIAR",admissao:"24/09/2025",nascimento:"04/05/1988",locacao:"ARMAZEM"},
+  {nome:"LUIS ALBERTO MARSARO",admissao:"01/03/1994",nascimento:"26/06/1967",locacao:"ARMAZEM"},
+  {nome:"LUIS ANTONIO GONÇALVES FAGUNDES",admissao:"01/06/2023",nascimento:"28/07/1982",locacao:"OBRA"},
+  {nome:"LUIZ GREGÓRIO MARQUES DE OLIVEIRA",admissao:"26/10/2024",nascimento:"21/04/1988",locacao:"PONTEIO"},
+  {nome:"MARISTELA MASSUQUINI FONSECA",admissao:"09/07/2004",nascimento:"26/06/1967",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"MATEUS LIMA ESTEVO",admissao:"15/10/2022",nascimento:"02/02/1999",locacao:"CADEADO"},
+  {nome:"OSMAR ROSA DE SOUZA",admissao:"02/05/2025",nascimento:"23/02/1995",locacao:"PONTEIO"},
+  {nome:"PAULO JOAQUIM DOS REIS",admissao:"02/05/2023",nascimento:"13/03/1955",locacao:"ARMAZEM"},
+  {nome:"RICARDO LIMA RIBEIRO",admissao:"03/04/2024",nascimento:"13/06/1973",locacao:"ARMAZEM"},
+  {nome:"ROBERTA FONSECA RIBEIRO",admissao:"24/01/2022",nascimento:"07/04/1987",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"ROBERTO CARLOS VIEIRA",admissao:"22/09/2022",nascimento:"30/07/1970",locacao:"ARMAZEM"},
+  {nome:"ROBERTO VIECILI FAGUNDES",admissao:"04/04/2019",nascimento:"24/06/1965",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"RONALDO MATEUS EDUARTE PAZ",admissao:"31/08/2018",nascimento:"09/09/1991",locacao:"OBRA"},
+  {nome:"RONALDO SILVA DOS SANTOS FANTINELLI",admissao:"23/10/2023",nascimento:"12/01/1977",locacao:"ARMAZEM"},
+  {nome:"RONI ANTUNES GONÇALVES",admissao:"03/05/2021",nascimento:"18/04/1968",locacao:"PONTEIO"},
+  {nome:"ROBERTO LEANDRO SCHLOSSER",admissao:"08/09/2025",nascimento:"10/04/1978",locacao:"CADEADO"},
+  {nome:"ROZEMIL COSTA",admissao:"02/01/1990",nascimento:"29/08/1971",locacao:"CADEADO"},
+  {nome:"SANDRO RODRIGO MARQUES DE MOURA",admissao:"11/01/2019",nascimento:"05/04/1976",locacao:"OBRA"},
+  {nome:"THARLES SILVA FONTOURA",admissao:"02/03/2026",nascimento:"25/05/1986",locacao:"ARMAZEM"},
+  {nome:"TIAGO ANTONIO FOLLE",admissao:"27/09/2017",nascimento:"23/11/1979",locacao:"MATRIZ/ESCRITÓRIO"},
+  {nome:"TIAGO RODRIGUES DE OLIVEIRA",admissao:"02/02/2022",nascimento:"12/06/1990",locacao:"CADEADO"},
+  {nome:"VALDOIR PINTO DE MOURA",admissao:"02/02/2015",nascimento:"06/09/1985",locacao:"ARMAZEM"},
+  {nome:"VILMAR MARINHO FERNANDES",admissao:"02/01/2002",nascimento:"14/10/1964",locacao:"ARMAZEM"},
+  {nome:"VILSON PEDROTTI",admissao:"30/11/2018",nascimento:"05/10/1964",locacao:"OBRA"},
+  {nome:"JOÃO RAMAYER",admissao:"",nascimento:"27/08/1964",locacao:""},
+  {nome:"MONICA",admissao:"",nascimento:"10/05/2026",locacao:""},
+];
+
+const hoje = new Date();
+const HOJE_ANO = hoje.getFullYear();
+const HOJE_MES = hoje.getMonth();
+const HOJE_DIA = hoje.getDate();
+
+function parse(str){
+  if(!str)return null;
+  const [d,m,y]=str.split('/');
+  return new Date(+y,+m-1,+d);
+}
+
+function diasParaAniv(nascStr){
+  const n=parse(nascStr);if(!n)return null;
+  let prox=new Date(HOJE_ANO,n.getMonth(),n.getDate());
+  if(prox<hoje) prox=new Date(HOJE_ANO+1,n.getMonth(),n.getDate());
+  return Math.round((prox-hoje)/(864e5));
+}
+
+function proximoAniv(nascStr){
+  const n=parse(nascStr);if(!n)return null;
+  let prox=new Date(HOJE_ANO,n.getMonth(),n.getDate());
+  if(prox<hoje) prox=new Date(HOJE_ANO+1,n.getMonth(),n.getDate());
+  return prox;
+}
+
+function anosEmpresa(admStr){
+  const a=parse(admStr);if(!a)return null;
+  let y=hoje.getFullYear()-a.getFullYear();
+  if(hoje.getMonth()<a.getMonth()||(hoje.getMonth()===a.getMonth()&&hoje.getDate()<a.getDate()))y--;
+  return y;
+}
+
+function admissaoMes(admStr){
+  const a=parse(admStr);if(!a)return null;
+  let prox=new Date(HOJE_ANO,a.getMonth(),a.getDate());
+  if(prox<hoje) prox=new Date(HOJE_ANO+1,a.getMonth(),a.getDate());
+  return Math.round((prox-hoje)/(864e5));
+}
+
+function cardClass(dias){
+  if(dias===null)return'distante';
+  if(dias<=10)return'urgente';
+  if(dias<=30)return'atencao';
+  if(dias<=50)return'proximo';
+  if(dias<=75)return'normal';
+  return'distante';
+}
+
+function badgeLabel(dias){
+  if(dias===null)return'—';
+  if(dias===0)return'Hoje!';
+  if(dias<=5)return`${dias} dias!`;
+  if(dias<=30)return`${dias} dias`;
+  if(dias<=60)return`${dias} dias`;
+  return`${dias} dias`;
+}
+
+function progressWidth(dias){
+  if(dias===null)return 0;
+  return Math.max(2, Math.min(100, 100 - (dias/90)*100));
+}
+
+function shortName(n){return n.split(' ').slice(0,2).join(' ');}
+
+function render(){
+  const busca = document.getElementById('searchInput').value.toLowerCase();
+  const filtrados = colaboradores.filter(c=>c.nome.toLowerCase().includes(busca));
+
+  // Stats
+  document.getElementById('totalColab').textContent = filtrados.length;
+  const anivMes = filtrados.filter(c=>{
+    const n=parse(c.nascimento);
+    return n && n.getMonth()===HOJE_MES;
+  });
+  document.getElementById('anivMes').textContent = anivMes.length;
+  const anos = filtrados.filter(c=>anosEmpresa(c.admissao)!==null).map(c=>anosEmpresa(c.admissao));
+  const mediaAnos = anos.length ? (anos.reduce((s,v)=>s+v,0)/anos.length).toFixed(1) : '--';
+  document.getElementById('mediaAnos').textContent = mediaAnos;
+
+  // Próximos aniversários (todos, filtrados)
+  const comAniv = filtrados.filter(c=>parse(c.nascimento)).map(c=>({...c,dias:diasParaAniv(c.nascimento)}));
+  comAniv.sort((a,b)=>a.dias-b.dias);
+
+  const tabs = document.getElementById('anivTabs');
+  tabs.innerHTML = '';
+  const filtros = [{label:'Todos',val:999},{label:'Até 10 dias',val:10},{label:'Até 30 dias',val:30},{label:'Até 60 dias',val:60}];
+  let filtroAtivo = 999;
+  filtros.forEach(f=>{
+    const btn = document.createElement('div');
+    btn.className = 'tab'+(f.val===filtroAtivo?' active':'');
+    btn.textContent = f.label;
+    btn.onclick = ()=>{
+      filtroAtivo=f.val;
+      tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      renderAnivCards(comAniv.filter(c=>f.val===999||c.dias<=f.val));
+    };
+    tabs.appendChild(btn);
+  });
+  renderAnivCards(comAniv);
+
+  // Aniversariantes por mês
+  const monthNav = document.getElementById('monthNav');
+  monthNav.innerHTML = '';
+  let mesAtivo = HOJE_MES;
+  MESES.forEach((m,i)=>{
+    const btn = document.createElement('div');
+    btn.className = 'month-btn'+(i===mesAtivo?' active':'');
+    btn.textContent = MESES_CURT[i];
+    btn.onclick = ()=>{
+      mesAtivo=i;
+      monthNav.querySelectorAll('.month-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMesCards(filtrados,i);
+    };
+    monthNav.appendChild(btn);
+  });
+  renderMesCards(filtrados,mesAtivo);
+
+  // Anos de empresa
+  const anosList = filtrados.filter(c=>anosEmpresa(c.admissao)!==null).map(c=>({...c,anos:anosEmpresa(c.admissao)}));
+  anosList.sort((a,b)=>b.anos-a.anos);
+  const anosGrid = document.getElementById('anosCards');
+  anosGrid.innerHTML='';
+  anosList.slice(0,20).forEach(c=>{
+    const div=document.createElement('div');
+    div.className='card '+(c.anos>=15?'normal':c.anos>=10?'proximo':'distante');
+    div.innerHTML=`
+      <div class="top"><div class="name">${shortName(c.nome)}</div><div class="badge ${c.anos>=15?'normal':'distante'}">${c.anos} anos</div></div>
+      <div class="info">
+        <div class="row"><span class="icon-sm">📍</span><span>${c.locacao||'—'}</span></div>
+        <div class="row"><span class="icon-sm">📅</span><span>Admissão: ${c.admissao}</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,c.anos/30*100)}%;background:linear-gradient(90deg,#1F4E78,#2980b9)"></div></div>
+    `;
+    anosGrid.appendChild(div);
+  });
+
+  // Próximas admissões
+  const admList = filtrados.filter(c=>admissaoMes(c.admissao)!==null).map(c=>({...c,diasAdm:admissaoMes(c.admissao)}));
+  admList.sort((a,b)=>a.diasAdm-b.diasAdm);
+  const admGrid = document.getElementById('admissaoCards');
+  admGrid.innerHTML='';
+  admList.filter(c=>c.diasAdm<=60).forEach(c=>{
+    const cls=cardClass(c.diasAdm);
+    const div=document.createElement('div');
+    div.className='card '+cls;
+    div.innerHTML=`
+      <div class="top"><div class="name">${shortName(c.nome)}</div><div class="badge ${cls}">${badgeLabel(c.diasAdm)}</div></div>
+      <div class="info">
+        <div class="row"><span class="icon-sm">📍</span><span>${c.locacao||'—'}</span></div>
+        <div class="row"><span class="icon-sm">📅</span><span>Admissão: ${c.admissao}</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressWidth(c.diasAdm)}%"></div></div>
+    `;
+    admGrid.appendChild(div);
+  });
+  if(admGrid.children.length===0) admGrid.innerHTML='<div class="empty">Nenhuma admissão nos próximos 60 dias</div>';
+}
+
+function renderAnivCards(lista){
+  const grid=document.getElementById('anivCards');
+  grid.innerHTML='';
+  lista.forEach(c=>{
+    const cls=cardClass(c.dias);
+    const div=document.createElement('div');
+    div.className='card '+cls;
+    const d=parse(c.nascimento);
+    const prox=proximoAniv(c.nascimento);
+    const proxStr=prox?`${prox.getDate()} de ${MESES[prox.getMonth()]}`:'—';
+    div.innerHTML=`
+      <div class="top">
+        <div class="name">${shortName(c.nome)}</div>
+        <div class="badge ${cls}">${badgeLabel(c.dias)}</div>
+      </div>
+      <div class="info">
+        <div class="row"><span class="icon-sm">🎂</span><span>Aniversário: <strong>${d?d.getDate()+' de '+MESES[d.getMonth()]:'—'}</strong></span></div>
+        <div class="row"><span class="icon-sm">📆</span><span>Próximo: <strong>${proxStr}</strong></span></div>
+        <div class="row"><span class="icon-sm">📍</span><span>${c.locacao||'—'}</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressWidth(c.dias)}%"></div></div>
+    `;
+    grid.appendChild(div);
+  });
+  if(lista.length===0) grid.innerHTML='<div class="empty">Nenhum resultado encontrado</div>';
+}
+
+function renderMesCards(lista,mes){
+  const grid=document.getElementById('mesCards');
+  grid.innerHTML='';
+  const aniversariantes=lista.filter(c=>{const n=parse(c.nascimento);return n&&n.getMonth()===mes;});
+  aniversariantes.sort((a,b)=>parse(a.nascimento).getDate()-parse(b.nascimento).getDate());
+  aniversariantes.forEach(c=>{
+    const n=parse(c.nascimento);
+    const dias=diasParaAniv(c.nascimento);
+    const cls=cardClass(dias);
+    const div=document.createElement('div');
+    div.className='card '+cls;
+    div.innerHTML=`
+      <div class="top">
+        <div class="name">${shortName(c.nome)}</div>
+        <div class="badge ${cls}">${n?n.getDate()+' '+MESES_CURT[mes]:''}</div>
+      </div>
+      <div class="info">
+        <div class="row"><span class="icon-sm">🎂</span><span>${n?n.getDate()+' de '+MESES[mes]+' (faz '+dias+' dias)':''}</span></div>
+        <div class="row"><span class="icon-sm">📍</span><span>${c.locacao||'—'}</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressWidth(dias)}%"></div></div>
+    `;
+    grid.appendChild(div);
+  });
+  if(aniversariantes.length===0) grid.innerHTML='<div class="empty">Nenhum aniversariante neste mês</div>';
+}
+
+render();
+</script>
+</body>
+</html>
